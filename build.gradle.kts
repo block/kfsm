@@ -11,9 +11,9 @@ plugins {
   alias(libs.plugins.kotlinBinaryCompatibilityPlugin) apply false
 }
 
-subprojects {
-  apply(plugin = "org.jetbrains.dokka")
+val documentedProjects = listOf(project(":lib"), project(":lib-jooq"))
 
+subprojects {
   tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
     kotlinOptions {
       jvmTarget = "11"
@@ -23,6 +23,10 @@ subprojects {
   tasks.withType<Test> {
     useJUnitPlatform()
   }
+}
+
+configure(documentedProjects) {
+  apply(plugin = "org.jetbrains.dokka")
 
   dokka {
     moduleName.set(project.name)
@@ -41,15 +45,15 @@ subprojects {
   }
 }
 
-// Configure Dokka multi-module task
+dependencies {
+  documentedProjects.forEach { dokka(it) }
+}
+
 dokka {
   moduleName.set("kfsm")
   moduleVersion.set(project.version.toString())
-  dokkaPublications {
-    register("multiModule") {
-      outputDirectory.set(layout.buildDirectory.dir("dokka/html"))
-      includes.from("dokka-docs/module.md")
-    }
+  dokkaPublications.html {
+    includes.from("dokka-docs/Module.md")
   }
 }
 
