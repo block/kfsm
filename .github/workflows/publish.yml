@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0
 
@@ -31,7 +31,7 @@ jobs:
 
       - name: Set up JDK
         if: steps.check-branch.outputs.tag_on_main == 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4.9.1
         with:
           java-version: '11'
           distribution: 'temurin'
@@ -57,13 +57,13 @@ jobs:
 
       - name: Upload HTML
         if: steps.check-branch.outputs.tag_on_main == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3.0.1
         with:
           path: build/dokka/html
           name: 'github-pages'
 
       - name: Deploy GitHub Pages site
         if: steps.check-branch.outputs.tag_on_main == 'true'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5
         with:
           artifact_name: github-pages
