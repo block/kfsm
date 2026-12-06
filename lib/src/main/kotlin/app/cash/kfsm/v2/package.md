@@ -43,6 +43,7 @@ The core kFSM package provides a robust, type-safe implementation of finite stat
 ### Utilities
 
 * [StateMachineUtilities] - Provides `verify()` for state machine completeness checking, `mermaid()` for diagram generation.
+* [ErrorState] - Marks error states, which `mermaid()` diagrams style differently.
 
 ## Example Usage
 

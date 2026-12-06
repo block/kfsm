@@ -1,6 +1,7 @@
 package app.cash.kfsm.v2.exemplar
 
 import app.cash.kfsm.v2.Effect
+import app.cash.kfsm.v2.ErrorState
 import app.cash.kfsm.v2.State
 import app.cash.kfsm.v2.Value
 
@@ -43,7 +44,7 @@ sealed class DocumentState : State<DocumentState>() {
     override fun transitions(): Set<DocumentState> = emptySet()
   }
 
-  data class Rejected(val reason: String) : DocumentState() {
+  data class Rejected(val reason: String) : DocumentState(), ErrorState {
     override fun transitions(): Set<DocumentState> = emptySet()
   }
 }

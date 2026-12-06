@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+* Add `ErrorState`, a marker for error states, which `StateMachineUtilities.mermaid()` styles differently.
+
 ## [2.4.0] - kFSM v2
 
 * Add `State.isTerminal`, and show terminal states in `StateMachineUtilities.mermaid()` diagrams.

@@ -148,6 +148,9 @@ public final class app/cash/kfsm/v2/Effects$Parallel : app/cash/kfsm/v2/Effects 
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class app/cash/kfsm/v2/ErrorState {
+}
+
 public final class app/cash/kfsm/v2/InvalidStateForTransition : java/lang/Exception {
 	public fun <init> (Lapp/cash/kfsm/v2/Transition;Lapp/cash/kfsm/v2/State;Ljava/lang/Object;)V
 	public final fun getCurrentState ()Lapp/cash/kfsm/v2/State;
