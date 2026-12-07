@@ -40,14 +40,20 @@ object StateMachineUtilities {
    * Generates a Mermaid markdown diagram representing the state machine.
    *
    * The diagram shows all states and their possible transitions, making it easy to
-   * visualize and document your state machine's structure.
+   * visualize and document your state machine's structure. States marked with [ErrorState]
+   * are given an `error` style.
    *
    * Example output:
    * ```mermaid
    * stateDiagram-v2
    *     [*] --> InitialState
    *     InitialState --> NextState
+   *     NextState --> FailedState
    *     NextState --> FinalState
+   *     FailedState --> [*]
+   *     FinalState --> [*]
+   *     classDef error fill:#fdecea,stroke:#c62828,color:#8e0000
+   *     class FailedState error
    * ```
    *
    * @param head The initial state to start diagram generation from
@@ -69,7 +75,17 @@ object StateMachineUtilities {
             .filter { it.isTerminal }
             .map { "${it::class.simpleName} --> [*]" }
             .sorted()
-        ).joinToString("\n")
+        ).plus(errorStyle(allStates.filterIsInstance<ErrorState>().map { "${it::class.simpleName}" }.sorted()))
+        .joinToString("\n")
+    }
+
+  private fun errorStyle(errorStates: List<String>): List<String> =
+    when {
+      errorStates.isEmpty() -> emptyList()
+      else -> listOf(
+        "classDef error fill:#fdecea,stroke:#c62828,color:#8e0000",
+        "class ${errorStates.joinToString(",")} error"
+      )
     }
 
   private fun <S : State<S>> verify(

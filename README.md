@@ -226,6 +226,36 @@ val awaitable = AwaitableStateMachine(stateMachine, pendingRequestStore) { state
 val result = awaitable.transitionAndAwait(order, ConfirmOrder(paymentId), 30.seconds)
 ```
 
+### State Diagrams
+
+`StateMachineUtilities.mermaid()` generates a Mermaid diagram of your state machine. Mark the states that represent
+errors, or other non-happy paths, with `ErrorState` and they are styled differently:
+
+```kotlin
+sealed class OrderState : State<OrderState>() {
+    // ...
+    data object Cancelled : OrderState(), ErrorState
+}
+
+val diagram = StateMachineUtilities.mermaid(OrderState.Pending).getOrThrow()
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Confirmed --> Cancelled
+    Confirmed --> Shipped
+    Pending --> Cancelled
+    Pending --> Confirmed
+    Shipped --> Delivered
+    Cancelled --> [*]
+    Delivered --> [*]
+    classDef error fill:#fdecea,stroke:#c62828,color:#8e0000
+    class Cancelled error
+```
+
+Mermaid state diagrams can't style individual transitions, so the marker goes on the destination state.
+
 ## Safety
 
 kFSM validates your state machine:
