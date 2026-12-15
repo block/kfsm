@@ -11,6 +11,9 @@ workflows:
     '.github/workflows/test.yml':
         - 'actions/checkout@v4.4.0'
         - 'mikepenz/action-junit-report@v5.6.1'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v4.4.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'
@@ -39,6 +42,11 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@v4'
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'mikepenz/action-junit-report@v5.6.1':
         ref: 'v5.6.1'
         commit: 'sha1-a83fd2b5d58d4fc702e690c1ea688d702d28d281'
